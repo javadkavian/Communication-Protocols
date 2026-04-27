@@ -43,7 +43,10 @@ public:
     public:
         explicit I2C(Vl530x* b) :
             Protocols::AbstractI2C<Vl530x, Gpio> {b}
-        {}
+        {
+            b->m_processor->communicationClockChanged.connect(
+                [this](Bit edge){m_currentClock = edge;});
+        }
 
         void
         init(Byte address) override;
@@ -55,8 +58,7 @@ public:
         read() override;
 
         void
-        run(Gpio& gpio) override
-        {}
+        run(Gpio& gpio) override;
     private:
         enum class State {
             Idle,
@@ -69,7 +71,8 @@ public:
         Byte  m_ownAddress {0};
         Byte  m_rxByte {0};
         int   m_bitIndex {7};
-        bool  m_prevScl {false};    
+        bool  m_prevScl {false};
+        Bit m_currentClock{Bit :: Zero};
 
 
     } mutable i2c {this};
