@@ -32,21 +32,18 @@ add_executable(CPS4042
     include/CPS4042/Utils/ByteStream.h
 
     include/CPS4042/Sketchs/HardDisk.h
+    src/CPS4042/Hardwares/Boards/Esp8266.cpp
 )
 
 target_include_directories(CPS4042
     PRIVATE
         ./include
-
-        # TODO: Change this path to boost include directory on your machine!
-        # D:/Work/CPP-LIBS/boost_build_mingw/install/include/boost-1_84
         C:/Users/javadpsk/Downloads/boost_build_mingw/boost_build_mingw/install/include/boost-1_84
 
 )
 
 target_link_directories(CPS4042
     PRIVATE
-        # D:/Work/CPP-LIBS/boost_build_mingw/install/lib
         C:/Users/javadpsk/Downloads/boost_build_mingw/boost_build_mingw/install/lib
 )
 
