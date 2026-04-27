@@ -46,8 +46,7 @@ public:
         {}
 
         void
-        init(Byte address) override
-        {}
+        init(Byte address) override;
 
         void
         write(Byte byte) override
