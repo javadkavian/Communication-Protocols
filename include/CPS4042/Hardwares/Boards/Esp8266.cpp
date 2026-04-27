@@ -9,3 +9,8 @@ void Esp8266::I2C::init(Byte address)
     m_txByte        = address;
     m_started       = true;
 }
+
+void Esp8266::I2C::write(Byte byte)
+{
+    this->m_buffer.push(byte);
+}
