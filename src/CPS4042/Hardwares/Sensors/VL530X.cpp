@@ -7,3 +7,8 @@ void Sensors :: Vl530x::I2C::init(Byte address)
     m_started    = true;
     m_bitIndex   = 7;
 }
+
+void Sensors :: Vl530x::I2C::write(Byte byte)
+{
+    this->m_buffer.push(byte);
+}
