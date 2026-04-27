@@ -63,7 +63,10 @@ public:
     public:
         explicit I2C(Esp8266* b) :
             Protocols::AbstractI2C<Esp8266, Gpio> {b}
-        {}
+        {
+            b->m_processor->communicationClockChanged.connect(
+                [this](Bit edge){m_currentClock = edge;});
+        }
 
         void
         init(Byte address) override;
@@ -75,8 +78,7 @@ public:
         read() override;
 
         void
-        run(Gpio& gpio) override
-        {}
+        run(Gpio& gpio) override;
     private:
         enum class State {
             Idle,
@@ -89,7 +91,9 @@ public:
         Byte                m_targetAddress {0};
         Byte                m_txByte {0};
         int                 m_bitIndex {7};
-        bool                m_prevScl {false};  
+        bool                m_prevScl {false};
+        Bit m_currentClock{Bit :: Zero};
+
 
     } mutable i2c {this};
 
