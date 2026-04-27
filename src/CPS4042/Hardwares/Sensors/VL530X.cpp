@@ -12,3 +12,13 @@ void Sensors :: Vl530x::I2C::write(Byte byte)
 {
     this->m_buffer.push(byte);
 }
+
+Byte Sensors :: Vl530x::I2C::read()
+{
+    if(this->m_buffer.empty())
+        return Byte(0);
+
+    Byte b = this->m_buffer.front();
+    this->m_buffer.pop();
+    return b;
+}

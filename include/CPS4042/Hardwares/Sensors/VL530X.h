@@ -52,10 +52,7 @@ public:
         write(Byte byte) override;
 
         Byte
-        read() override
-        {
-            return 0;
-        }
+        read() override;
 
         void
         run(Gpio& gpio) override
