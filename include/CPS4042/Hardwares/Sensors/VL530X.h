@@ -62,6 +62,20 @@ public:
         void
         run(Gpio& gpio) override
         {}
+    private:
+        enum class State {
+            Idle,
+            ReceivingAddressBits,
+            SendAck,
+            SendingDataBits
+        };
+
+        State m_state {State::Idle};
+        Byte  m_ownAddress {0};
+        Byte  m_rxByte {0};
+        int   m_bitIndex {7};
+        bool  m_prevScl {false};    
+
 
     } mutable i2c {this};
 
