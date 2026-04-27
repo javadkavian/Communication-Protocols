@@ -57,7 +57,7 @@ isDvfsConsistence(Frequency f)
     return bit == Bit::One;
 }
 
-std::chrono::nanoseconds
+inline std::chrono::nanoseconds
 frequencyToPeriod(Frequency f)
 {
     using namespace std::chrono_literals;

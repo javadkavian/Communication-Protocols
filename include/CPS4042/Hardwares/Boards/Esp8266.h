@@ -66,12 +66,10 @@ public:
         {}
 
         void
-        init(Byte address) override
-        {}
+        init(Byte address) override;
 
         void
-        write(Byte byte) override
-        {}
+        write(Byte byte) override;
 
         Byte
         read() override

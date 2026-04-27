@@ -25,7 +25,7 @@ isTwoWay()
 }
 
 bool
-isTwoWay(Mode m)
+inline isTwoWay(Mode m)
 {
     auto msByte = static_cast<std::uint8_t>(m) >> 4;
     return msByte == 0x0F;
