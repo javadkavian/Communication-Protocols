@@ -48,6 +48,8 @@ public:
                 [this](Bit edge){m_currentClock = edge;});
         }
 
+        std :: string getState();
+
         void
         init(Byte address) override;
 

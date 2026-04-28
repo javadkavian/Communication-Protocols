@@ -1,5 +1,27 @@
 #include<CPS4042/Hardwares/Sensors/VL530X.h>
 
+
+std :: string Sensors::Vl530x::I2C:: getState()
+{
+    switch (m_state) {
+    case State ::Idle:
+        return "Idle";
+        break;
+    case State ::ReceivingAddressBits:
+        return "ReceivingAddressBits";
+        break;
+    case State ::SendAck:
+        return "SendAck";
+        break;
+    case State ::SendingDataBits:
+        return "SendingDataBits";
+        break;
+    default:
+        break;
+    }
+}
+
+
 void Sensors :: Vl530x::I2C::init(Byte address)
 {
     m_ownAddress = address;

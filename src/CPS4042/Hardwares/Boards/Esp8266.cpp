@@ -1,6 +1,28 @@
 #include<CPS4042/Hardwares/Boards/Esp8266.h>
 
 
+
+std :: string Boards::Esp8266::I2C::getState()
+{
+    switch (m_state) {
+    case State :: Idle:
+        return "Idle";
+        break;
+    case State :: SendingAddressBits:
+        return "SendingAddressBits";
+        break;
+    case State :: WaitingForAck:
+        return "WaitingForAck";
+        break;
+    case State :: ReceivingDataBits:
+        return "ReceivingDataBits";
+        break;
+    default:
+        break;
+    }
+}
+
+
 void Boards :: Esp8266::I2C::init(Byte address)
 {
     m_targetAddress = address;
@@ -88,4 +110,6 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
     case State::Idle:
         break;
     }
+
+
 }

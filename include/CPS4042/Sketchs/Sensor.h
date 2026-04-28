@@ -5,7 +5,9 @@
 #include <CPS4042/Sketchs/AbstractSketch.h>
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_int_distribution.hpp>
+#include <CPS4042/Utils/LogColors.h>
 #include <random>
+
 
 class Sensor : public AbstractSketch<Sensors::Vl530x>
 {
@@ -30,6 +32,7 @@ public:
         std::uint16_t value = dist(rng);
 
         std::cout << "Sensor value: " << value << std::endl;
+        std::cout << CLR_MAGENTA << "Sensor State : " << node()->i2c.getState() << std::endl;
 
         ByteVector<std::uint16_t> vec(value);
 

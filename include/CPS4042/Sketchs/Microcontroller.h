@@ -5,6 +5,7 @@
 #include <CPS4042/Sketchs/AbstractSketch.h>
 #include <CPS4042/Utils/ByteStream.h>
 #include <CPS4042/Utils/Wave.h>
+#include <CPS4042/Utils/LogColors.h>
 #include <bitset>
 
 class MicroController : public AbstractSketch<Boards::Esp8266>
@@ -30,6 +31,8 @@ public:
         Byte b0 = node()->i2c.read();
         Byte b1 = node()->i2c.read();
         Byte checksum = node()->i2c.read();
+
+        std::cout << CLR_GREEN << "Microcontroller State : " << node()->i2c.getState() << std::endl;
 
         ByteStream<std::uint16_t> stream;
         stream << b0 << b1;
