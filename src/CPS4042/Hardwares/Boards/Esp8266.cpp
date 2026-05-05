@@ -64,6 +64,7 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
         }
         else{
             gpio.sda.write(m_targetAddress[m_targetAddressByteIndex]);
+            std :: cout <<CLR_RED << "[Esp8266] : Current sending byte : " << m_targetAddress[m_targetAddressByteIndex] << std::endl;
             m_targetAddressByteIndex--;
         }
         break;

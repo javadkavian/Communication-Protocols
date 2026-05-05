@@ -63,10 +63,14 @@ void Sensors :: Vl530x::I2C::run(Gpio& gpio)
                     std :: cout << CLR_GREEN << "[VL530X] : I have been called for data transmission\n";
                     m_state = State ::SendAck;
                 }
+                else{
+                    m_state = State::ReceivingAddressBits;
+                    m_addressByteIndex = m_ownAddress.size();
+                }
             }
             else{
                 Byte recievedByte = gpio.sda.read();
-                std::cout << CLR_RED << "[Debug] : recieved Byte : " << recievedByte << std::endl;
+                std::cout << CLR_RED << "[VL530X] : recieved Byte : " << recievedByte << std::endl;
                 m_recievedAddressQueue.push(recievedByte);
                 m_addressByteIndex--;
             }

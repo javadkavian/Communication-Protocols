@@ -24,7 +24,7 @@ public:
     std::int32_t setup(Boards::Esp8266::Gpio& gpio) override
     {
         std::cout << CLR_GREEN << "[ESP8266] setup completed\n";
-        node()->i2c.init(Byte(0x29));
+        node()->i2c.init(0x29);
         return 0;
     }
 
