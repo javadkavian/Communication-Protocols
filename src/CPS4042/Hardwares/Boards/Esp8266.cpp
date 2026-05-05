@@ -25,8 +25,8 @@ std :: string Boards::Esp8266::I2C::getState()
 
 void Boards :: Esp8266::I2C::init(Byte address)
 {
-    m_targetAddress = ByteVector<uint8_t>(address);
-    m_targetAddressByteIndex = 0;
+    m_targetAddress = ByteVector<Byte>(address);
+    m_targetAddressByteIndex = m_targetAddress.size() - 1;
     m_state         = State::SendingAddressBits;
     m_started       = true;
 }
@@ -57,14 +57,14 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
     {
     case State::SendingAddressBits:
     {
-        if(m_targetAddressByteIndex > m_targetAddress.size())
+        if(m_targetAddressByteIndex < 0)
         {
             m_state = State::WaitingForAck;
-            std :: cout << CLR_GREEN << "Sent address bytes successfully. Awaiting acknowledge from sensor...";
+            std :: cout << CLR_GREEN << "[Esp8266] : Sent address bytes successfully. Awaiting acknowledge from sensor...\n";
         }
         else{
             gpio.sda.write(m_targetAddress[m_targetAddressByteIndex]);
-            m_targetAddressByteIndex++;
+            m_targetAddressByteIndex--;
         }
         break;
     }
@@ -78,7 +78,7 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
         else
         {
             m_state = State::SendingAddressBits;
-            std::cout << CLR_YELLOW << "Sending address bits again because sensor didn't acknowledge.";
+            std::cout << CLR_YELLOW << "[Esp8266] : Sending address bits again because sensor didn't acknowledge.\n";
         }
         break;
     }

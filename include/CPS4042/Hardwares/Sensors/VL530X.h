@@ -5,7 +5,9 @@
 #include <CPS4042/Units/BaudRate.h>
 #include <CPS4042/Wires/Pin.h>
 #include <boost/pfr.hpp>
+#include <CPS4042/Utils/ByteStream.h>
 #include <iostream>
+#include<CPS4042/Utils/LogColors.h>
 
 namespace Sensors
 {
@@ -43,10 +45,7 @@ public:
     public:
         explicit I2C(Vl530x* b) :
             Protocols::AbstractI2C<Vl530x, Gpio> {b}
-        {
-            b->m_processor->communicationClockChanged.connect(
-                [this](Bit edge){m_currentClock = edge;});
-        }
+        {}
 
         std :: string getState();
 
@@ -61,20 +60,21 @@ public:
 
         void
         run(Gpio& gpio) override;
-    private:
+
         enum class State {
             Idle,
             ReceivingAddressBits,
             SendAck,
             SendingDataBits
         };
+    private:
+
 
         State m_state {State::Idle};
-        Byte  m_ownAddress {0};
-        Byte  m_rxByte {0};
-        int   m_bitIndex {7};
-        bool  m_prevScl {false};
-        Bit m_currentClock{Bit :: Zero};
+        ByteVector<Byte>  m_ownAddress {0};
+        Queue<Byte> m_recievedAddressQueue;
+        int m_addressByteIndex;
+
 
 
     } mutable i2c {this};

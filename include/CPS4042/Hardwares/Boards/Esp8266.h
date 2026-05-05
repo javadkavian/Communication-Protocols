@@ -80,16 +80,17 @@ public:
 
         void
         run(Gpio& gpio) override;
-    private:
         enum class State {
             Idle,
             SendingAddressBits,
             WaitingForAck,
             ReceivingDataBits
         };
+    private:
+
 
         State               m_state {State::Idle};
-        ByteVector<std :: uint8_t>                m_targetAddress {0};
+        ByteVector<Byte>                m_targetAddress {0};
         bool                m_prevScl {false};
         int m_targetAddressByteIndex{0};
 
