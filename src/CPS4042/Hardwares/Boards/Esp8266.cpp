@@ -25,10 +25,9 @@ std :: string Boards::Esp8266::I2C::getState()
 
 void Boards :: Esp8266::I2C::init(Byte address)
 {
-    m_targetAddress = address;
+    m_targetAddress = ByteVector<uint8_t>(address);
+    m_targetAddressByteIndex = 0;
     m_state         = State::SendingAddressBits;
-    m_bitIndex      = 7;
-    m_txByte        = address;
     m_started       = true;
 }
 
@@ -50,10 +49,6 @@ Byte Boards :: Esp8266::I2C::read()
 
 void Boards :: Esp8266::I2C::run(Gpio& gpio)
 {
-    bool scl = m_currentClock == Bit :: One;
-
-    bool rising = (!m_prevScl && scl);
-    m_prevScl = scl;
 
     if(!m_started)
         return;
@@ -61,52 +56,40 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
     switch(m_state)
     {
     case State::SendingAddressBits:
-        if(rising)
+    {
+        if(m_targetAddressByteIndex > m_targetAddress.size())
         {
-            bool bit = (m_txByte >> m_bitIndex) & 0x01;
-            gpio.sda.write(bit ? Bit ::One : Bit::Zero);
-
-            if(--m_bitIndex < 0)
-            {
-                m_state = State::WaitingForAck;
-            }
+            m_state = State::WaitingForAck;
+            std :: cout << CLR_GREEN << "Sent address bytes successfully. Awaiting acknowledge from sensor...";
+        }
+        else{
+            gpio.sda.write(m_targetAddress[m_targetAddressByteIndex]);
+            m_targetAddressByteIndex++;
         }
         break;
-
+    }
     case State::WaitingForAck:
-        if(rising)
+    {
+        bool ack = gpio.sda.readBit() == Bit::One;
+        if(ack)
         {
-            bool ack = gpio.sda.readBit() == Bit::One;
-            if(ack)
-            {
-                m_state = State::ReceivingDataBits;
-                m_bitIndex = 7;
-                m_txByte = 0;
-            }
-            else
-            {
-                m_state = State::Idle;
-            }
+            m_state = State::ReceivingDataBits;
+        }
+        else
+        {
+            m_state = State::SendingAddressBits;
+            std::cout << CLR_YELLOW << "Sending address bits again because sensor didn't acknowledge.";
         }
         break;
-
+    }
     case State::ReceivingDataBits:
-        if(rising)
-        {
-            bool bit = gpio.sda.readBit() == Bit :: One;
-            m_txByte = (m_txByte & ~(1 << m_bitIndex)) | (bit << m_bitIndex);
-
-            if(--m_bitIndex < 0)
-            {
-                this->m_buffer.push(m_txByte);
-
-                m_bitIndex = 7;
-                m_txByte = 0;
-
-            }
+    {
+        if(gpio.sda.hasByteToRead()){
+            Byte recievedData = gpio.sda.read();
+            m_buffer.push(recievedData);
         }
         break;
-
+    }
     case State::Idle:
         break;
     }

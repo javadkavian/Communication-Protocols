@@ -31,7 +31,6 @@ public:
         Byte b0 = node()->i2c.read();
         Byte b1 = node()->i2c.read();
         Byte checksum = node()->i2c.read();
-
         std::cout << CLR_GREEN << "Microcontroller State : " << node()->i2c.getState() << std::endl;
 
         ByteStream<std::uint16_t> stream;

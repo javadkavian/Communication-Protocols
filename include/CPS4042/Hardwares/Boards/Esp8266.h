@@ -6,6 +6,8 @@
 #include <CPS4042/Units/BaudRate.h>
 #include <CPS4042/Wires/Pin.h>
 #include <boost/pfr.hpp>
+#include <CPS4042/Utils/Queue.h>
+#include <CPS4042/Utils/LogColors.h>
 
 namespace Boards
 {
@@ -63,10 +65,7 @@ public:
     public:
         explicit I2C(Esp8266* b) :
             Protocols::AbstractI2C<Esp8266, Gpio> {b}
-        {
-            b->m_processor->communicationClockChanged.connect(
-                [this](Bit edge){m_currentClock = edge;});
-        }
+        {}
 
         std :: string getState();
 
@@ -90,11 +89,9 @@ public:
         };
 
         State               m_state {State::Idle};
-        Byte                m_targetAddress {0};
-        Byte                m_txByte {0};
-        int                 m_bitIndex {7};
+        ByteVector<std :: uint8_t>                m_targetAddress {0};
         bool                m_prevScl {false};
-        Bit m_currentClock{Bit :: Zero};
+        int m_targetAddressByteIndex{0};
 
 
     } mutable i2c {this};
