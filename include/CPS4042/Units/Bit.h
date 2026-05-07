@@ -106,7 +106,7 @@ takeLsb()
     return takeNthBit<value, 0>();
 }
 
-inline constexpr std::string
+inline std::string
 toString(Bit bit)
 {
     switch(bit)
