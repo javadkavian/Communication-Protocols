@@ -71,15 +71,19 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
     }
     case State::WaitingForAck:
     {
-        bool ack = gpio.sda.readBit() == Bit::One;
-        if(ack)
-        {
-            m_state = State::ReceivingDataBits;
-        }
-        else
-        {
-            m_state = State::SendingAddressBits;
-            std::cout << CLR_YELLOW << "[Esp8266] : Sending address bits again because sensor didn't acknowledge.\n";
+        if (gpio.sda.hasBitToRead()) {
+            bool ack = gpio.sda.readBit() == Bit::One;
+
+
+            if(ack)
+            {
+                m_state = State::ReceivingDataBits;
+                std::cout << CLR_YELLOW << "[Esp8266] : Received acknowledge.\n";
+            }
+            else
+            {
+                std::cout << CLR_YELLOW << "[Esp8266] : Did not received acknowledge.\n";
+            }
         }
         break;
     }
