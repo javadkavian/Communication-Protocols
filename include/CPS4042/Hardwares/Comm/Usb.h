@@ -57,6 +57,16 @@ public:
         void
         run(Gpio& gpio) override;
 
+        enum class State {
+            ReceivingBitsSent,
+            SendingDataBits,
+        };
+
+    private:
+        State m_state {State::ReceivingBitsSent};
+
+
+
     } mutable usart {this};
 
 protected:

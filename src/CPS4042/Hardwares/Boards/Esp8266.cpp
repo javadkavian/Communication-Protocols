@@ -104,31 +104,40 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
 
 void Boards :: Esp8266::USART::run(Gpio& gpio)
 {
-    if (m_state == State::Idle) {
-        m_state = State::AddressBitsSent;
+    switch (m_state) {
+        case State::Idle:
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            gpio.tx.write(Bit::One);
+            gpio.tx.write(Bit::Zero);
 
-        gpio.tx.write(Bit::One);
-        gpio.tx.write(Bit::Zero);
+            m_state = State::AddressBitsSent;
+            break;
+        case State::AddressBitsSent:
+            if (gpio.rx.hasByteToRead()) {
+                Byte data = gpio.rx.read();
+                std::cout << CLR_YELLOW << "[Esp8266]: received data: " << std::hex << (int) data << std::endl;
+            }
+        default:
+            break;
     }
 }

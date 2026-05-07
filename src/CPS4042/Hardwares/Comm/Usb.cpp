@@ -2,8 +2,43 @@
 
 void Sensors :: Usb::USART::run(Gpio& gpio)
 {
-    if(gpio.tx.hasByteToRead()) {
-        Byte readByte = gpio.tx.read();
-        std :: cout << "Read Byte:" << std :: hex << (int) readByte << std :: endl;
+    switch (m_state) {
+    case State::ReceivingBitsSent:
+        if (gpio.tx.hasByteToRead()) {
+            Byte address = gpio.tx.read();
+            std::cout << "[USB] Read Byte:" << std::hex << (int) address << std::endl;
+
+            m_state = State::SendingDataBits;
+        }
+        break;
+    case State::SendingDataBits:
+        gpio.rx.write(Bit::Zero);
+        gpio.rx.write(Bit::Zero);
+
+        gpio.rx.write(Bit::One);
+        gpio.rx.write(Bit::One);
+
+        gpio.rx.write(Bit::One);
+        gpio.rx.write(Bit::One);
+
+        gpio.rx.write(Bit::One);
+        gpio.rx.write(Bit::One);
+
+        gpio.rx.write(Bit::One);
+        gpio.rx.write(Bit::One);
+
+        gpio.rx.write(Bit::One);
+        gpio.rx.write(Bit::One);
+
+        gpio.rx.write(Bit::One);
+        gpio.rx.write(Bit::One);
+
+        gpio.rx.write(Bit::One);
+        gpio.rx.write(Bit::One);
+
+        m_state = State::ReceivingBitsSent;
+        break;
+    default:
+        break;
     }
 }
