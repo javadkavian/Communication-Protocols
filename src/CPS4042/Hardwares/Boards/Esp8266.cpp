@@ -101,3 +101,30 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
 
 
 }
+
+void Boards :: Esp8266::USART::run(Gpio& gpio)
+{
+        gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+
+        // gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+
+        // gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+
+        // gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+
+        // gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+
+        // gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+
+        // gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+
+        // gpio.tx.write(Bit::One);
+        // gpio.tx.write(Bit::Zero);
+}

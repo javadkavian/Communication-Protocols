@@ -115,8 +115,7 @@ public:
         }
 
         void
-        run(Gpio& gpio) override
-        {}
+        run(Gpio& gpio) override;
 
     } mutable usart {this};
 
