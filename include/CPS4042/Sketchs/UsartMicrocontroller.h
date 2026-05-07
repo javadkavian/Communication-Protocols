@@ -6,7 +6,6 @@
 #include <CPS4042/Utils/ByteStream.h>
 #include <CPS4042/Utils/LogColors.h>
 
-#include <algorithm>
 #include <iostream>
 
 class UsartMicroController : public AbstractSketch<Boards::Esp8266> {
