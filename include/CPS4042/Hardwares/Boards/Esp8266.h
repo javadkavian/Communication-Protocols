@@ -90,9 +90,9 @@ public:
 
 
         State               m_state {State::Idle};
-        ByteVector<Byte>                m_targetAddress {0};
+        ByteVector<Byte>    m_targetAddress {0};
         bool                m_prevScl {false};
-        int m_targetAddressByteIndex{0};
+        int                 m_targetAddressByteIndex{0};
 
 
     } mutable i2c {this};
