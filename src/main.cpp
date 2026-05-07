@@ -1,4 +1,4 @@
-// #include <CPS4042/Sketchs/HardDisk.h>
+#include <CPS4042/Sketchs/HardDisk.h>
 // #include <CPS4042/Sketchs/I2CMultiplexer.h>
 #include <CPS4042/Sketchs/Microcontroller.h>
 #include <CPS4042/Sketchs/Sensor.h>
@@ -11,7 +11,7 @@ std::int32_t
 main()
 {
     Boards::Esp8266 esp8266;
-    Sensors::Vl530x vl530x;
+    Sensors::Usb usb;
 
     auto            linkRed    = std::make_shared<Link>();
     auto            linkBlack  = std::make_shared<Link>();
@@ -19,7 +19,7 @@ main()
     auto            linkYellow = std::make_shared<Link>();
 
     CPS_SET_OBJECT_NAME(esp8266);
-    CPS_SET_OBJECT_NAME(vl530x);
+    CPS_SET_OBJECT_NAME(usb);
 
     CPS_SET_OBJECT_NAME_PTR(linkRed);
     CPS_SET_OBJECT_NAME_PTR(linkBlack);
@@ -28,16 +28,16 @@ main()
 
     esp8266.gpio().vdd1.attachLink(linkRed);
     esp8266.gpio().gnd1.attachLink(linkBlack);
-    esp8266.gpio().scl.attachLink(linkGreen);
-    esp8266.gpio().sda.attachLink(linkYellow);
+    esp8266.gpio().rx.attachLink(linkGreen);
+    esp8266.gpio().tx.attachLink(linkYellow);
 
-    vl530x.gpio().vdd.attachLink(linkRed);
-    vl530x.gpio().gnd.attachLink(linkBlack);
-    vl530x.gpio().scl.attachLink(linkGreen);
-    vl530x.gpio().sda.attachLink(linkYellow);
+    usb.gpio().vdd.attachLink(linkRed);
+    usb.gpio().gnd.attachLink(linkBlack);
+    usb.gpio().rx.attachLink(linkGreen);
+    usb.gpio().tx.attachLink(linkYellow);
 
     MicroController micro(&esp8266);
-    Sensor          disSen(&vl530x);
+    HardDisk        disSen(&usb);
 
     micro.start();
     disSen.start();
