@@ -69,10 +69,12 @@ void Sensors :: Vl530x::I2C::run(Gpio& gpio)
                 }
             }
             else{
-                Byte recievedByte = gpio.sda.read();
-                std::cout << CLR_RED << "[VL530X] : recieved Byte : " << recievedByte << std::endl;
-                m_recievedAddressQueue.push(recievedByte);
-                m_addressByteIndex--;
+                if (gpio.sda.hasByteToRead()) {
+                    Byte recievedByte = gpio.sda.read();
+                    std::cout << CLR_RED << "[VL530X] : recieved Byte : " << std::hex << (int) recievedByte << std::endl;
+                    m_recievedAddressQueue.push(recievedByte);
+                    m_addressByteIndex--;
+                }
             }
         }
         break;
