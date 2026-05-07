@@ -67,7 +67,7 @@ public:
                     {
                         std::cout << CLR_CYAN
                                   << "[ESP8266] Valid value received: "
-                                  << value << std::endl;
+                                  << std :: hex << (int) value << std::endl;
                     }
                     else
                     {
