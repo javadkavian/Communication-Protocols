@@ -37,7 +37,7 @@ public:
                   << node()->i2c.getState()
                   << std::endl;
 
-        if(node()->i2c.getState() == "ReceivingDataBits")
+        if(node()->i2c.getState() == "ReceivingDataBits" && node()->i2c.isDataAvailable())
         {
             Byte b = node()->i2c.read();
 
