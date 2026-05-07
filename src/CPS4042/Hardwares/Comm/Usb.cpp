@@ -42,3 +42,13 @@ void Sensors :: Usb::USART::run(Gpio& gpio)
         break;
     }
 }
+
+Sensors::Usb::USART::State Sensors::Usb::USART::getState()
+{
+    return m_state;
+}
+
+ void Sensors::Usb::USART::setState(Sensors::Usb::USART::State new_state)
+{
+    m_state = new_state;
+}

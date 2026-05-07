@@ -62,6 +62,9 @@ public:
             SendingDataBits,
         };
 
+        State getState();
+        void setState(State new_state);
+
     private:
         State m_state {State::ReceivingBitsSent};
 
