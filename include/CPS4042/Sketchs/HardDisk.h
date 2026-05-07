@@ -23,6 +23,8 @@ public:
     std::int32_t
     loop(Sensors::Usb::Gpio& gpio) override
     {
+        node()->usart.run(gpio);
+        delay(100);
         return 0;
     }
 
