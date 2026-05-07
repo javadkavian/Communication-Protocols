@@ -24,6 +24,35 @@ public:
     loop(Sensors::Usb::Gpio& gpio) override
     {
         node()->usart.run(gpio);
+        if (node()->usart.getState() == Sensors::Usb::USART::State::SendingDataBits) {
+
+            std::cout << "[HardDisk]: sending date\n";
+            gpio.rx.write(Bit::Zero);
+            gpio.rx.write(Bit::Zero);
+
+            gpio.rx.write(Bit::One);
+            gpio.rx.write(Bit::One);
+
+            gpio.rx.write(Bit::One);
+            gpio.rx.write(Bit::One);
+
+            gpio.rx.write(Bit::One);
+            gpio.rx.write(Bit::One);
+
+            gpio.rx.write(Bit::One);
+            gpio.rx.write(Bit::One);
+
+            gpio.rx.write(Bit::One);
+            gpio.rx.write(Bit::One);
+
+            gpio.rx.write(Bit::One);
+            gpio.rx.write(Bit::One);
+
+            gpio.rx.write(Bit::One);
+            gpio.rx.write(Bit::One);
+
+            node()->usart.setState(Sensors::Usb::USART::State::ReceivingBitsSent);
+        }
         delay(100);
         return 0;
     }

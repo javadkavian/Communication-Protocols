@@ -1,6 +1,6 @@
 #include<CPS4042/Hardwares/Comm/Usb.h>
 
-void Sensors :: Usb::USART::run(Gpio& gpio)
+void Sensors::Usb::USART::run(Gpio& gpio)
 {
     switch (m_state) {
     case State::ReceivingBitsSent:
@@ -12,31 +12,7 @@ void Sensors :: Usb::USART::run(Gpio& gpio)
         }
         break;
     case State::SendingDataBits:
-        gpio.rx.write(Bit::Zero);
-        gpio.rx.write(Bit::Zero);
-
-        gpio.rx.write(Bit::One);
-        gpio.rx.write(Bit::One);
-
-        gpio.rx.write(Bit::One);
-        gpio.rx.write(Bit::One);
-
-        gpio.rx.write(Bit::One);
-        gpio.rx.write(Bit::One);
-
-        gpio.rx.write(Bit::One);
-        gpio.rx.write(Bit::One);
-
-        gpio.rx.write(Bit::One);
-        gpio.rx.write(Bit::One);
-
-        gpio.rx.write(Bit::One);
-        gpio.rx.write(Bit::One);
-
-        gpio.rx.write(Bit::One);
-        gpio.rx.write(Bit::One);
-
-        m_state = State::ReceivingBitsSent;
+        // m_state = State::ReceivingBitsSent;
         break;
     default:
         break;
