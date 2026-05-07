@@ -117,6 +117,15 @@ public:
         void
         run(Gpio& gpio) override;
 
+        enum class State {
+            Idle,
+            AddressBitsSent,
+        };
+
+    private:
+        State m_state {State::Idle};
+
+
     } mutable usart {this};
 
 protected:

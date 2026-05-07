@@ -104,27 +104,31 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
 
 void Boards :: Esp8266::USART::run(Gpio& gpio)
 {
+    if (m_state == State::Idle) {
+        m_state = State::AddressBitsSent;
+
         gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::Zero);
 
-        // gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::One);
+        gpio.tx.write(Bit::Zero);
 
-        // gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::One);
+        gpio.tx.write(Bit::Zero);
 
-        // gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::One);
+        gpio.tx.write(Bit::Zero);
 
-        // gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::One);
+        gpio.tx.write(Bit::Zero);
 
-        // gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::One);
+        gpio.tx.write(Bit::Zero);
 
-        // gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::One);
+        gpio.tx.write(Bit::Zero);
 
-        // gpio.tx.write(Bit::One);
-        // gpio.tx.write(Bit::Zero);
+        gpio.tx.write(Bit::One);
+        gpio.tx.write(Bit::Zero);
+    }
 }
