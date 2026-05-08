@@ -18,8 +18,11 @@ void Sensors::Usb::USART::run(Gpio& gpio)
         if(gpio.tx.hasByteToRead()){
             Byte recievedByte = gpio.tx.read();
             std :: cout << CLR_BLUE
-                        << "[USB] : Read data : "
-                       << int(recievedByte) << std ::endl;
+                        << "[USB] : Read data : 0x"
+                        << std::hex
+                        << (int)(recievedByte & 0xFF)
+                        << std ::endl;
+
             m_readBuffer.push(recievedByte);
             m_state = State::ReceivingFinishBit;
         }

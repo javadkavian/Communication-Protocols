@@ -130,9 +130,7 @@ void Boards :: Esp8266::USART::run(Gpio& gpio)
                    << "[Esp8266] : sent start signal" << std::endl;
         break;
     case State::SendingDataBits:
-        std :: cout << CLR_RED
-                    << "[Esp8266] : sending data : "
-                   << int(m_buffer.front()) << std::endl;
+        std :: cout << CLR_RED << "[Esp8266] : sending data" << std::endl;
         gpio.tx.write(m_buffer.front());
         m_buffer.pop();
         m_state = State::SendingFinishSignal;
