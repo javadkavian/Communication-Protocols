@@ -26,7 +26,14 @@ public:
     }
 
     std::int32_t loop(Boards::Esp8266::Gpio& gpio) override {
-
+        Byte receivedData = node()->usart.read();
+        if (receivedData != 0) {
+            std::cout << CLR_YELLOW
+                      << "[ESP8266] : received data: 0x"
+                      << std::hex
+                      << (int)(receivedData & 0xFF)
+                      << std::endl;
+        }
         node()->usart.run(gpio);
         delay(100);
         return 0;
