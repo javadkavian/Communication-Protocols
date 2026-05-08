@@ -36,11 +36,13 @@ void Sensors::Usb::USART::run(Gpio& gpio)
     case State::SendingStartSignal:
         gpio.rx.write(Bit::Zero);
         m_state = State ::SendingDataBits;
+        std :: cout << CLR_BLUE << "[USB] : sent start signal" << std::endl;
         break;
     case State::SendingDataBits:
         gpio.rx.write(m_buffer.front());
         m_buffer.pop();
         m_state = State::SendingFinishSignal;
+        std :: cout << CLR_BLUE << "[USB] : sent a byte" << std::endl;
         break;
     case State::SendingFinishSignal:
         gpio.rx.write(Bit::One);
@@ -50,6 +52,7 @@ void Sensors::Usb::USART::run(Gpio& gpio)
         else{
             m_state = State::Idle;
         }
+        std :: cout << CLR_BLUE << "[USB] : sent finish signal" << std::endl;
         break;
     default:
         break;
