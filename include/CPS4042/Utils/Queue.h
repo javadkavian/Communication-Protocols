@@ -47,6 +47,7 @@ public:
     inline bool
     hasByte() const
     {
+        std :: cout << "Buffer size : " << size() << std :: endl;
         return size() >= bitWidth<Byte>();
     }
 

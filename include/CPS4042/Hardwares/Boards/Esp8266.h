@@ -58,7 +58,7 @@ public:
         m_processor->installProtocol(&usart);
 
         std::cout << "one instance of Esp8266" << " created." << std::endl;
-    };
+    }
 
     class I2C : public Protocols::AbstractI2C<Esp8266, Gpio>
     {
@@ -105,25 +105,24 @@ public:
         {}
 
         void
-        write(Byte byte) override
-        {}
+        write(Byte byte) override;
 
         Byte
-        read() override
-        {
-            return 0;
-        }
+        read() override;
 
         void
         run(Gpio& gpio) override;
 
         enum class State {
             Idle,
-            AddressBitsSent,
+            ReceivingDataBits,
+            SendingStartSignal,
+            SendingDataBits,
+            SendingFinishSignal
         };
-
     private:
         State m_state {State::Idle};
+        Queue<Byte> m_readBuffer;
 
 
     } mutable usart {this};

@@ -23,27 +23,12 @@ public:
     std::int32_t
     loop(Sensors::Usb::Gpio& gpio) override
     {
-        node()->usart.run(gpio);
-
-        switch (node()->usart.getState()) {
-        case Sensors::Usb::USART::State::ReceivingAddressBits:
-            if (node()->usart.hasByteToRead()) {
-                Byte address = node()->usart.read();
-                std::cout << "[HardDisk] Read Byte:" << std::hex << (int) address << std::endl;
-
-                node()->usart.setState(Sensors::Usb::USART::State::SendingDataBits);
-            }
-            break;
-        case Sensors::Usb::USART::State::SendingDataBits:
-            std::cout << "[HardDisk]: sending date\n";
-            node()->usart.write(0b10101101);
-
-            node()->usart.setState(Sensors::Usb::USART::State::ReceivingAddressBits);
-            break;
-        default:
-            break;
+        Byte address = node()->usart.read();
+        if(address != 0x00){
+            node()->usart.write(m_storage[address]);
         }
 
+        node()->usart.run(gpio);
         delay(100);
         return 0;
     }

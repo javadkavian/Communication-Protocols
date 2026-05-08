@@ -102,42 +102,76 @@ void Boards :: Esp8266::I2C::run(Gpio& gpio)
 
 }
 
+
 void Boards :: Esp8266::USART::run(Gpio& gpio)
 {
     switch (m_state) {
-        case State::Idle:
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            gpio.tx.write(Bit::One);
-            gpio.tx.write(Bit::Zero);
-
-            m_state = State::AddressBitsSent;
-            break;
-        case State::AddressBitsSent:
-            if (gpio.rx.hasByteToRead()) {
-                Byte data = gpio.rx.read();
-                std::cout << CLR_YELLOW << "[Esp8266]: received data: " << std::hex << (int) data << std::endl;
+    case State ::Idle:
+        if(gpio.rx.hasBitToRead()){
+            Bit readBit = gpio.rx.readBit();
+            if(readBit == Bit::Zero){
+                m_isFlagDetected = true;
+                m_state = State ::ReceivingDataBits;
             }
-        default:
-            break;
+        }
+        break;
+    case State::ReceivingDataBits:
+        if(gpio.rx.hasByteToRead()){
+            Byte recievedByte = gpio.rx.read();
+            m_readBuffer.push(recievedByte);
+        }
+        if(gpio.rx.hasBitToRead()){
+            Bit readBit = gpio.rx.readBit();
+            if(readBit == Bit::One){
+                m_state = State ::Idle;
+            }
+        }
+        break;
+    case State::SendingStartSignal:
+        gpio.tx.write(Bit::Zero);
+        m_state = State ::SendingDataBits;
+        std :: cout << CLR_RED
+                   << "[Esp8266] : Sent sending start signal\n";
+        break;
+    case State::SendingDataBits:
+        std :: cout << CLR_RED
+                    << "[Esp8266] : sending data : "
+                   << int(m_buffer.front()) << std::endl;
+        gpio.tx.write(m_buffer.front());
+        m_buffer.pop();
+        m_state = State::SendingFinishSignal;
+        break;
+    case State::SendingFinishSignal:
+        gpio.tx.write(Bit::One);
+        if(!m_buffer.empty()){
+            m_state = State::SendingStartSignal;
+        }
+        else{
+            m_state = State::Idle;
+            std ::cout << CLR_RED
+                       << "[Esp8266] : Sent finish signal\n";
+        }
+        break;
+    default:
+        break;
     }
 }
+
+
+Byte Boards :: Esp8266 :: USART :: read()
+{
+    if(m_readBuffer.empty()){
+        return Byte(0);
+    }
+    Byte readByte = m_readBuffer.front();
+    m_readBuffer.pop();
+    return readByte;
+}
+
+
+void Boards :: Esp8266 :: USART :: write(Byte byte)
+{
+    this->m_buffer.push(byte);
+    this->m_state = State ::SendingStartSignal;
+}
+

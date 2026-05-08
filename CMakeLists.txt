@@ -35,6 +35,9 @@ add_executable(CPS4042
     src/CPS4042/Hardwares/Boards/Esp8266.cpp
     src/CPS4042/Hardwares/Sensors/VL530X.cpp
     include/CPS4042/Utils/LogColors.h
+    include/CPS4042/Hardwares/Comm/Usb.h
+    src/CPS4042/Hardwares/Comm/Usb.cpp
+    include/CPS4042/Sketchs/UsartMicrocontroller.h
 )
 
 target_include_directories(CPS4042

@@ -18,13 +18,16 @@ private:
 
 public:
     std::int32_t setup(Boards::Esp8266::Gpio& gpio) override {
-        std::cout << CLR_GREEN << "[ESP8266] setup completed\n";
+        std::cout << CLR_GREEN << "[ESP8266] : setup completed\n";
+        node()->usart.write(0x0B);
+        std::cout << CLR_YELLOW << "[ESP8266] : sent address to USB :"
+                  << 0x0B << std ::endl;
         return 0;
     }
 
     std::int32_t loop(Boards::Esp8266::Gpio& gpio) override {
-        node()->usart.run(gpio);
 
+        node()->usart.run(gpio);
         delay(100);
         return 0;
     }

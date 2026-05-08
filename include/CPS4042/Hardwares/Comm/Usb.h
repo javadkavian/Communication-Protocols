@@ -17,11 +17,8 @@ template <std::uint64_t bar, std::uint64_t btr, typename WorkingVoltageTp>
     requires std::is_base_of_v<AbstractVoltageLevel, WorkingVoltageTp>
 struct UsbGpio {
 public:
-    Pins::Vdd<WorkingVoltageTp> vdd{bar, btr, "Usb::vdd"};  // Pin 0
-    Pins::Gnd<WorkingVoltageTp> gnd{bar, btr, "Usb::gnd"};  // Pin 1
-    Pins::Sda<WorkingVoltageTp> sda{bar, btr, "Usb::sda"};  // Pin 2
-    Pins::Scl<WorkingVoltageTp> scl{bar, btr, "Usb::scl"};  // Pin 3
-
+    Pins::Vdd<WorkingVoltageTp> vdd{bar, btr, "Usb::vdd"};
+    Pins::Gnd<WorkingVoltageTp> gnd{bar, btr, "Usb::gnd"};
     Pins::Rx<WorkingVoltageTp> rx{bar, btr, "Usb::rx"};
     Pins::Tx<WorkingVoltageTp> tx{bar, btr, "Usb::tx"};
 };
@@ -29,7 +26,6 @@ public:
 class Usb : public Board<BaudRates::NotSpecified, BitRates::same(BaudRates::NotSpecified),
                          Frequency::F320khz, UsbVoltage, UsbGpio> {
 public:
-    inline static constexpr Byte address = 0x29;
 
     explicit Usb() : Parent{"Usb::processor"} {
         m_processor->installProtocol(&usart);
@@ -58,15 +54,19 @@ public:
         run(Gpio& gpio) override;
 
         enum class State {
-            ReceivingAddressBits,
+            Idle,
+            ReceivingDataBits,
+            SendingStartSignal,
             SendingDataBits,
+            SendingFinishSignal
         };
 
         State getState();
         void setState(State new_state);
 
     private:
-        State m_state {State::ReceivingAddressBits};
+        State m_state {State::Idle};
+        Queue<Byte> m_readBuffer;
         Usb* m_usb;
 
 
@@ -75,14 +75,14 @@ public:
 
 protected:
     inline void startModule() override {
-        m_gpio.scl.onNextEdge([this](UsbVoltage level) {
-            auto bit = Voltage::toBit(level);
+        // m_gpio.scl.onNextEdge([this](UsbVoltage level) {
+        //     auto bit = Voltage::toBit(level);
 
-            if (bit == Bit::One)  // positive edge
-            {
-                m_processor->nextCycle(m_gpio);
-            }
-        });
+        //     if (bit == Bit::One)  // positive edge
+        //     {
+        //         m_processor->nextCycle(m_gpio);
+        //     }
+        // });
     }
 };
 
