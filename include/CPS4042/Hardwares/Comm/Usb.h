@@ -42,7 +42,9 @@ public:
     public:
         explicit USART(Usb* b) :
               Protocols::AbstractUsart<Usb, Gpio> {b}
-        {}
+        {
+            m_usb = b;
+        }
 
         void
         write(Byte byte) override
@@ -58,7 +60,7 @@ public:
         run(Gpio& gpio) override;
 
         enum class State {
-            ReceivingBitsSent,
+            ReceivingAddressBits,
             SendingDataBits,
         };
 
@@ -66,7 +68,8 @@ public:
         void setState(State new_state);
 
     private:
-        State m_state {State::ReceivingBitsSent};
+        State m_state {State::ReceivingAddressBits};
+        Usb* m_usb;
 
 
 
