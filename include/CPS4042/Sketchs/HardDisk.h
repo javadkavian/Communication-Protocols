@@ -16,7 +16,7 @@ public:
     std::int32_t
     setup(Sensors::Usb::Gpio& gpio) override
     {
-        std::cout << "HardDisk setup completed." << std::endl;
+        std::cout << "[HardDisk] : setup completed." << std::endl;
         return 0;
     }
 
@@ -24,6 +24,7 @@ public:
     loop(Sensors::Usb::Gpio& gpio) override
     {
         Byte address = node()->usart.read();
+
         if(address != 0x00){
             node()->usart.write(m_storage[address]);
         }
