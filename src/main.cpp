@@ -30,11 +30,13 @@ main()
     esp8266.gpio().gnd1.attachLink(linkBlack);
     esp8266.gpio().rx.attachLink(linkGreen);
     esp8266.gpio().tx.attachLink(linkYellow);
+    esp8266.gpio().tx.setCanRead(false);
 
     usb.gpio().vdd.attachLink(linkRed);
     usb.gpio().gnd.attachLink(linkBlack);
     usb.gpio().rx.attachLink(linkGreen);
     usb.gpio().tx.attachLink(linkYellow);
+    esp8266.gpio().rx.setCanRead(false);
 
     UsartMicroController micro(&esp8266);
     HardDisk        disSen(&usb);
