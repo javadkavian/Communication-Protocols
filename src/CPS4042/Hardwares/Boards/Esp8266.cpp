@@ -145,7 +145,7 @@ void Boards :: Esp8266::USART::run(Gpio& gpio)
         else{
             m_state = State::Idle;
             std ::cout << CLR_RED
-                       << "[Esp8266] : Sent finish signal\n";
+                       << "[Esp8266] : sent finish signal" << std::endl;
         }
         break;
     default:
