@@ -24,35 +24,26 @@ public:
     loop(Sensors::Usb::Gpio& gpio) override
     {
         node()->usart.run(gpio);
-        if (node()->usart.getState() == Sensors::Usb::USART::State::SendingDataBits) {
 
+        switch (node()->usart.getState()) {
+        case Sensors::Usb::USART::State::ReceivingAddressBits:
+            if (node()->usart.hasByteToRead()) {
+                Byte address = node()->usart.read();
+                std::cout << "[HardDisk] Read Byte:" << std::hex << (int) address << std::endl;
+
+                node()->usart.setState(Sensors::Usb::USART::State::SendingDataBits);
+            }
+            break;
+        case Sensors::Usb::USART::State::SendingDataBits:
             std::cout << "[HardDisk]: sending date\n";
-            gpio.rx.write(Bit::Zero);
-            gpio.rx.write(Bit::Zero);
+            node()->usart.write(0b10101101);
 
-            gpio.rx.write(Bit::One);
-            gpio.rx.write(Bit::One);
-
-            gpio.rx.write(Bit::One);
-            gpio.rx.write(Bit::One);
-
-            gpio.rx.write(Bit::One);
-            gpio.rx.write(Bit::One);
-
-            gpio.rx.write(Bit::One);
-            gpio.rx.write(Bit::One);
-
-            gpio.rx.write(Bit::One);
-            gpio.rx.write(Bit::One);
-
-            gpio.rx.write(Bit::One);
-            gpio.rx.write(Bit::One);
-
-            gpio.rx.write(Bit::One);
-            gpio.rx.write(Bit::One);
-
-            node()->usart.setState(Sensors::Usb::USART::State::ReceivingBitsSent);
+            node()->usart.setState(Sensors::Usb::USART::State::ReceivingAddressBits);
+            break;
+        default:
+            break;
         }
+
         delay(100);
         return 0;
     }

@@ -47,14 +47,12 @@ public:
         }
 
         void
-        write(Byte byte) override
-        {}
+        write(Byte byte) override;
+
+        bool hasByteToRead();
 
         Byte
-        read() override
-        {
-            return 0;
-        }
+        read() override;
 
         void
         run(Gpio& gpio) override;
