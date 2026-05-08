@@ -10,7 +10,7 @@ void Sensors::Usb::USART::run(Gpio& gpio)
                 std :: cout << CLR_BLUE
                            << "[USB] : Received start signal\n";
                 m_isFlagDetected = true;
-                m_state = State ::ReceivingDataBits;
+                m_state = State::ReceivingDataBits;
             }
         }
         break;
@@ -21,15 +21,18 @@ void Sensors::Usb::USART::run(Gpio& gpio)
                         << "[USB] : Read data : "
                        << int(recievedByte) << std ::endl;
             m_readBuffer.push(recievedByte);
-            if(gpio.tx.hasBitToRead()){
-                Bit readBit = gpio.tx.readBit();
-                if(readBit == Bit::One){
-                    m_state = State ::Idle;
-                }
+            m_state = State::ReceivingFinishBit;
+        }
+        break;
+
+    case State::ReceivingFinishBit:
+        if(gpio.tx.hasBitToRead()){
+            Bit readBit = gpio.tx.readBit();
+            if(readBit == Bit::One){
+                m_state = State ::Idle;
             }
         }
 
-        break;
     case State::SendingStartSignal:
         gpio.rx.write(Bit::Zero);
         m_state = State ::SendingDataBits;

@@ -56,6 +56,7 @@ public:
         enum class State {
             Idle,
             ReceivingDataBits,
+            ReceivingFinishBit,
             SendingStartSignal,
             SendingDataBits,
             SendingFinishSignal
