@@ -112,6 +112,7 @@ void Boards :: Esp8266::USART::run(Gpio& gpio)
             if(readBit == Bit::Zero){
                 m_isFlagDetected = true;
                 m_state = State ::ReceivingDataBits;
+                std :: cout << CLR_RED << "[Esp8266] : received start bit" << std::endl;
             }
         }
         break;
@@ -119,19 +120,14 @@ void Boards :: Esp8266::USART::run(Gpio& gpio)
         if(gpio.rx.hasByteToRead()){
             Byte recievedByte = gpio.rx.read();
             m_readBuffer.push(recievedByte);
-        }
-        if(gpio.rx.hasBitToRead()){
-            Bit readBit = gpio.rx.readBit();
-            if(readBit == Bit::One){
-                m_state = State ::Idle;
-            }
+            std :: cout << CLR_RED << "[Esp8266] : received a byte" << std::endl;
         }
         break;
     case State::SendingStartSignal:
         gpio.tx.write(Bit::Zero);
         m_state = State ::SendingDataBits;
         std :: cout << CLR_RED
-                   << "[Esp8266] : Sent sending start signal\n";
+                   << "[Esp8266] : sent start signal" << std::endl;
         break;
     case State::SendingDataBits:
         std :: cout << CLR_RED
