@@ -7,6 +7,8 @@
 #include <CPS4042/Utils/LogColors.h>
 
 #include <iostream>
+#include <random>
+#include <cstdint>
 
 class UsartMicroController : public AbstractSketch<Boards::Esp8266> {
 public:
@@ -19,9 +21,19 @@ private:
 public:
     std::int32_t setup(Boards::Esp8266::Gpio& gpio) override {
         std::cout << CLR_GREEN << "[ESP8266] : setup completed\n";
-        node()->usart.write(0x0B);
-        std::cout << CLR_YELLOW << "[ESP8266] : sent address to USB :"
-                  << 0x0B << std ::endl;
+
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<int> dist(0, 255);
+        Byte address = dist(gen);
+
+        node()->usart.write(address);
+
+        std::cout << CLR_YELLOW
+                  << "[ESP8266] : sent address to USB : 0x"
+                  << std::hex
+                  << (int)(address & 0xFF)
+                  << std ::endl;
         return 0;
     }
 
