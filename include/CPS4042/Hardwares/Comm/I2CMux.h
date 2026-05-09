@@ -94,6 +94,8 @@ public:
             WaitingForAck,
             ReceivingDataBits
         };
+
+        int                 m_currSensor{1};
     private:
 
 
@@ -101,7 +103,6 @@ public:
         ByteVector<Byte>    m_targetAddress {0};
         bool                m_prevScl {false};
         int                 m_targetAddressByteIndex{0};
-        int                 m_currSensor{2};
 
 
     } mutable i2c {this};
@@ -125,10 +126,15 @@ public:
         enum class State {
             Idle,
             ReceivingDataBits,
+            ReceivingFinishBit,
             SendingStartSignal,
             SendingDataBits,
             SendingFinishSignal
         };
+
+        State getState();
+        void setState(State new_state);
+
     private:
         State m_state {State::Idle};
         Queue<Byte> m_readBuffer;
