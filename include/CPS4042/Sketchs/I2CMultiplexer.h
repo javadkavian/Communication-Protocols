@@ -33,53 +33,20 @@ public:
     {
         node()->i2c.run(gpio);
 
-        std::cout << CLR_GREEN
-                  << "[I2CMux] I2C State: "
-                  << node()->i2c.getState()
-                  << std::endl;
+        // std::cout << CLR_GREEN
+        //           << "[I2CMux] I2C State: "
+        //           << node()->i2c.getState()
+        //           << std::endl;
 
         if(node()->i2c.getState() == "ReceivingDataBits" && node()->i2c.isDataAvailable())
         {
-            Byte b = node()->i2c.read();
+            Byte byte = node()->i2c.read();
 
-            m_packet[m_index++] = b;
-
-            if(m_index == 3)
-            {
-                Byte b0 = m_packet[0];
-                Byte b1 = m_packet[1];
-                Byte checksum = m_packet[2];
-
-                ByteStream<std::uint16_t> stream;
-                stream << static_cast<UByte>(b0);
-                stream << static_cast<UByte>(b1);
-
-                if(stream.isReady())
-                {
-                    std::uint16_t value = stream.take();
-
-                    UByte ub0 = static_cast<UByte>(b0);
-                    UByte ub1 = static_cast<UByte>(b1);
-
-                    Byte expected =
-                        static_cast<Byte>(std::max(ub0, ub1) - std::min(ub0, ub1));
-
-                    if(expected == checksum)
-                    {
-                        std::cout << CLR_CYAN
-                                  << "[I2CMux] Valid value received: "
-                                  << std :: hex << (int) value << std::endl;
-                    }
-                    else
-                    {
-                        std::cout << CLR_RED
-                                  << "[I2CMux] Checksum mismatch"
-                                  << std::endl;
-                    }
-                }
-
-                m_index = 0;
-            }
+            std::cout << CLR_CYAN
+                      << "[I2CMux] : value received: "
+                      << std::dec
+                      << (int) (byte)
+                      << std::endl;
         }
 
         delay(100);
