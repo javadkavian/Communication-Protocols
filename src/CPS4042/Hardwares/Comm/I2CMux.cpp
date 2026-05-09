@@ -28,7 +28,7 @@ void Boards::I2CMux::I2C::init(Byte address)
     m_targetAddress = ByteVector<Byte>(address);
     m_targetAddressByteIndex = m_targetAddress.size() - 1;
     m_state         = State::SendingAddressBits;
-    m_started       = true;
+    m_started       = true;    
 }
 
 
@@ -49,29 +49,24 @@ Byte Boards :: I2CMux::I2C::read()
 
 void Boards :: I2CMux::I2C::run(Gpio& gpio)
 {
-
     if(!m_started)
         return;
 
+    // std::cout << "runnning I2C, sensor: " << m_currSensor << std::endl;
     switch(m_state)
     {
         case State::SendingAddressBits:
         {
-            if(m_targetAddressByteIndex < 0)
-            {
-                m_state = State::WaitingForAck;
-                std :: cout << CLR_GREEN << "[I2CMux] : Sent address bytes successfully. Awaiting acknowledge from sensor...\n";
+            if (m_currSensor == 1) {
+                gpio.sda.write(m_targetAddress[0]);
             }
-            else{
-                if (m_currSensor == 1) {
-                    gpio.sda.write(m_targetAddress[m_targetAddressByteIndex]);
-                }
-                else {
-                    gpio.sda2.write(m_targetAddress[m_targetAddressByteIndex]);
-                }
-                std :: cout <<CLR_RED << "[I2CMux] : Current sending byte : " << std::hex << (int) m_targetAddress[m_targetAddressByteIndex] << std::endl;
-                m_targetAddressByteIndex--;
+            else {
+                gpio.sda2.write(m_targetAddress[0]);
             }
+            std::cout <<CLR_RED << "[I2CMux] : Current sending byte : " << std::hex << (int) m_targetAddress[0] << std::endl;
+            m_state = State::WaitingForAck;
+
+            std::cout << CLR_GREEN << "[I2CMux] : Sent address bytes successfully. Awaiting acknowledge from sensor..." << std::endl;
             break;
         }
         case State::WaitingForAck:
@@ -88,7 +83,7 @@ void Boards :: I2CMux::I2C::run(Gpio& gpio)
                 }
                 else
                 {
-                    std::cout << CLR_YELLOW << "[I2CMux] : Did not received acknowledge.\n";
+                    // std::cout << CLR_YELLOW << "[I2CMux] : Did not received acknowledge.\n";
                 }
             }
             break;
