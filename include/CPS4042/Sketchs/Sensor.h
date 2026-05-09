@@ -37,7 +37,7 @@ public:
                   << node()->i2c.getState()
                   << std::endl;
 
-        if(node()->i2c.getState() == "SendingDataBits" && !m_packetPrepared)
+        if(node()->i2c.getState() == "SendingDataBits")
         {
             std::uint16_t value = dist(rng);
 
@@ -52,19 +52,14 @@ public:
 
             std::cout << CLR_MAGENTA
                       << "[VL530X] Generated value: "
-                      << value
+                      << std::hex
+                      << (value & 0xFFFF)
                       << std::endl;
 
             node()->i2c.write(high);
             node()->i2c.write(low);
             node()->i2c.write(checksum);
 
-            m_packetPrepared = true;
-        }
-
-        if(node()->i2c.getState() == "Idle")
-        {
-            m_packetPrepared = false;
         }
 
         node()->i2c.run(gpio);

@@ -88,7 +88,7 @@ void Sensors :: Vl530x::I2C::run(Gpio& gpio)
         break;
 
     case State::SendingDataBits:
-        {
+        if (m_buffer.size() > 0 ) {
             Byte transmissionByte = m_buffer.front();
             gpio.sda.write(transmissionByte);
             m_buffer.pop();
