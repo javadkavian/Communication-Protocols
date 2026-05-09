@@ -276,6 +276,41 @@ Challenges of Software USART include:
     Hardware USART peripherals are therefore preferred for high-speed or stable communication.
 
 # I2C Mux
+This implementation demonstrates a communication system between a Esp8266, an I2C MUX, and two VL530Xs, using **USART** and **I2C** protocols. 
+
+
+### I2C MUX Side
+
+The MUX firmware is responsible for receiving a channel selection command from the microcontroller, activating the corresponding I2C bus, reading sensor data, and forwarding the result back over USART.
+
+**Main States:**
+
+- **ChoosingSensor**  
+  The MUX listens on USART and waits for a non‑zero byte indicating which I2C channel (sensor) should be selected.
+
+- **InitI2C**  
+  After receiving a valid channel number, the MUX selects the corresponding I2C instance and initializes communication with the sensor address.
+
+- **ReceivingData**  
+  The MUX runs the I2C state machine, waits until sensor data becomes available, and then reads a byte from the I2C bus.
+
+- **SendingData**  
+  The received sensor data is sent back to the microcontroller using USART, and the system returns to the `ChoosingSensor` state.
+
+
+### Microcontroller Side
+
+The ESP8266 acts as the system controller and periodically requests data from different sensors through the I2C MUX.
+
+**Main States:**
+
+- **SendingAddress**  
+  The microcontroller sends a channel number over USART to the MUX. The channel value alternates between sensors, simulating sequential access.
+
+- **ReceivingData**  
+  After sending the channel number, the microcontroller waits for the MUX to respond with sensor data. Once data is received, it is printed for debugging and logging purposes.
+
+After receiving data, the state machine returns to `SendingAddress`, allowing continuous cyclic sensor polling.
 
 ## Questions
 
