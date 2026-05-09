@@ -71,7 +71,7 @@ void Sensors :: Vl530x2::I2C::run(Gpio& gpio)
             else{
                 if (gpio.sda.hasByteToRead()) {
                     Byte recievedByte = gpio.sda.read();
-                    // std::cout << CLR_RED << "[VL530X2] : recieved Byte : " << std::hex << (int) recievedByte << std::endl;
+                    std::cout << CLR_RED << "[VL530X2] : recieved Byte : " << std::hex << (int) recievedByte << std::endl;
                     m_recievedAddressQueue.push(recievedByte);
                     m_addressByteIndex--;
                 }
