@@ -403,3 +403,14 @@ Without this mechanism, devices might be electrically connected but still fail t
 Unlike I2C, USART does not require this feature because USART communication is asynchronous and does not use a shared clock signal.
 
 # Contribution of Members
+
+* I2C initial design : Javad and Mahdi Nouri
+* I2C debug and finalization : Mehdi Jamalkhah and Mobina
+* USART initial design : Javad and Mobina
+* USART debug finalization : Mehdi Jamalkhah and Mobina
+* I2C mux(E2E) : Mehdi Jamalkhah
+* Report : Javad
+* Questions : Mobina and Mahdi Nouri
+
+
+
