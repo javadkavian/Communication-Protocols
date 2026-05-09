@@ -1,7 +1,11 @@
 // #include <CPS4042/Sketchs/HardDisk.h>
 #include <CPS4042/Sketchs/I2CMultiplexer.h>
 #include <CPS4042/Sketchs/Sensor.h>
+#include <CPS4042/Sketchs/Sensor2.h>
+
 #include <CPS4042/Hardwares/Comm/I2CMux.h>
+#include <CPS4042/Hardwares/Sensors/VL530X2.h>
+
 
 #include <CPS4042/Units/Bit.h>
 #include <CPS4042/Units/Byte.h>
@@ -11,7 +15,7 @@
 std::int32_t main() {
     Boards::I2CMux i2cmux;
     Sensors::Vl530x vl530x;
-    Sensors::Vl530x vl530x_b;
+    Sensors::Vl530x2 vl530x_b;
 
     auto linkRed = std::make_shared<Link>();
     auto linkBlack = std::make_shared<Link>();
@@ -61,7 +65,7 @@ std::int32_t main() {
 
     I2CMultiplexer micro(&i2cmux);
     Sensor disSen(&vl530x);
-    Sensor disSen_b(&vl530x_b);
+    Sensor2 disSen_b(&vl530x_b);
 
 
     micro.start();
