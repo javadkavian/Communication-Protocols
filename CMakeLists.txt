@@ -38,18 +38,38 @@ add_executable(CPS4042
     include/CPS4042/Hardwares/Comm/Usb.h
     src/CPS4042/Hardwares/Comm/Usb.cpp
     include/CPS4042/Sketchs/UsartMicrocontroller.h
+    src/main_p1.cpp
+    src/main_p2.cpp
+    include/CPS4042/Hardwares/Comm/I2CMux.h
+    src/CPS4042/Hardwares/Comm/I2CMux.cpp
+    include/CPS4042/Sketchs/I2CMultiplexer.h
+    include/CPS4042/Hardwares/Sensors/VL530X2.h
+    src/CPS4042/Hardwares/Sensors/VL530X2.cpp
+
+    include/CPS4042/Sketchs/I2CMuxSensor1.h
+    include/CPS4042/Sketchs/I2CMuxSensor2.h
+    include/CPS4042/Sketchs/I2CMuxMicrocontroller.h
+
+
+
+
+
+
+
+
+
+
 )
 
 target_include_directories(CPS4042
     PRIVATE
         ./include
-        C:/Users/javadpsk/Downloads/boost_build_mingw/boost_build_mingw/install/include/boost-1_84
-
+        ~/elearn/CPS/HWs/HW1/boost_1_84_0
 )
 
 target_link_directories(CPS4042
     PRIVATE
-        C:/Users/javadpsk/Downloads/boost_build_mingw/boost_build_mingw/install/lib
+        ~/elearn/CPS/HWs/HW1/boost_build_mingw/boost_build_mingw/install/lib
 )
 
 include(GNUInstallDirs)
