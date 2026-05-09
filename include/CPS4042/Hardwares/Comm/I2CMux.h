@@ -34,8 +34,8 @@ public:
     Pins::Sda<WorkingVoltageTp>     sda {BR, BTR, "I2CMux::sda"};      // Pin 8
     Pins::Scl<WorkingVoltageTp>     scl {BR, BTR, "I2CMux::scl"};      // Pin 9
 
-    Pins::Sda<WorkingVoltageTp>     sda2 {BR, BTR, "I2CMux::sda"};      // Pin 8
-    Pins::Scl<WorkingVoltageTp>     scl2 {BR, BTR, "I2CMux::scl"};      // Pin 9
+    Pins::Sda<WorkingVoltageTp>     sda2 {BR, BTR, "I2CMux::sda2"};      // Pin 8
+    Pins::Scl<WorkingVoltageTp>     scl2 {BR, BTR, "I2CMux::scl2"};      // Pin 9
 
     Pins::Digital<WorkingVoltageTp> d0 {BR, BTR, "I2CMux::d0"};    // Pin 10
     Pins::Digital<WorkingVoltageTp> d1 {BR, BTR, "I2CMux::d1"};    // Pin 11
@@ -55,7 +55,10 @@ public:
           Parent {"I2CMux::Processor"}
     {
         m_processor->communicationClockChanged.connect(
-            [this](Bit edge) { m_gpio.scl.nextEdge(edge); m_gpio.scl2.nextEdge(edge); });
+            [this](Bit edge) {
+                m_gpio.scl2.nextEdge(edge);
+                m_gpio.scl.nextEdge(edge);
+            });
 
 
 
@@ -98,7 +101,7 @@ public:
         ByteVector<Byte>    m_targetAddress {0};
         bool                m_prevScl {false};
         int                 m_targetAddressByteIndex{0};
-        int                 m_currSensor{1};
+        int                 m_currSensor{2};
 
 
     } mutable i2c {this};

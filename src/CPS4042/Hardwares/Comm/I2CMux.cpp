@@ -63,7 +63,12 @@ void Boards :: I2CMux::I2C::run(Gpio& gpio)
                 std :: cout << CLR_GREEN << "[I2CMux] : Sent address bytes successfully. Awaiting acknowledge from sensor...\n";
             }
             else{
-                gpio.sda.write(m_targetAddress[m_targetAddressByteIndex]);
+                if (m_currSensor == 1) {
+                    gpio.sda.write(m_targetAddress[m_targetAddressByteIndex]);
+                }
+                else {
+                    gpio.sda2.write(m_targetAddress[m_targetAddressByteIndex]);
+                }
                 std :: cout <<CLR_RED << "[I2CMux] : Current sending byte : " << std::hex << (int) m_targetAddress[m_targetAddressByteIndex] << std::endl;
                 m_targetAddressByteIndex--;
             }
@@ -71,10 +76,11 @@ void Boards :: I2CMux::I2C::run(Gpio& gpio)
         }
         case State::WaitingForAck:
         {
-            if (gpio.sda.hasBitToRead()) {
-                bool ack = gpio.sda.readBit() == Bit::One;
+            bool hasBitToRead = (m_currSensor == 1) ? gpio.sda.hasBitToRead() : gpio.sda2.hasBitToRead();
+            if (hasBitToRead) {
+                Bit bit = (m_currSensor == 1) ? gpio.sda.readBit() : gpio.sda2.readBit();
 
-
+                bool ack = bit == Bit::One;
                 if(ack)
                 {
                     m_state = State::ReceivingDataBits;
@@ -89,8 +95,9 @@ void Boards :: I2CMux::I2C::run(Gpio& gpio)
         }
         case State::ReceivingDataBits:
         {
-            if(gpio.sda.hasByteToRead()){
-                Byte recievedData = gpio.sda.read();
+            bool hasByteToRead = (m_currSensor == 1) ? gpio.sda.hasByteToRead() : gpio.sda2.hasByteToRead();
+            if(hasByteToRead){
+                Byte recievedData = (m_currSensor == 1) ? gpio.sda.read() : gpio.sda2.read();
                 m_buffer.push(recievedData);
             }
             break;
