@@ -110,56 +110,78 @@ void Boards :: I2CMux::I2C::run(Gpio& gpio)
 }
 
 
-void Boards :: I2CMux::USART::run(Gpio& gpio)
+void Boards::I2CMux::USART::run(Gpio& gpio)
 {
     switch (m_state) {
         case State ::Idle:
-            if(gpio.rx.hasBitToRead()){
-                Bit readBit = gpio.rx.readBit();
+            if(gpio.tx.hasBitToRead()){
+                Bit readBit = gpio.tx.readBit();
                 if(readBit == Bit::Zero){
+                    std :: cout << CLR_BLUE
+                               << "[I2CMux:USART] : Received start signal\n";
                     m_isFlagDetected = true;
-                    m_state = State ::ReceivingDataBits;
-                    std :: cout << CLR_RED << "[I2CMux] : received start bit" << std::endl;
+                    m_state = State::ReceivingDataBits;
                 }
             }
             break;
         case State::ReceivingDataBits:
-            if(gpio.rx.hasByteToRead()){
-                Byte recievedByte = gpio.rx.read();
+            if(gpio.tx.hasByteToRead()){
+                Byte recievedByte = gpio.tx.read();
+                std :: cout << CLR_BLUE
+                           << "[I2CMux:USART] : Read data : 0x"
+                           << std::hex
+                           << (int)(recievedByte & 0xFF)
+                           << std ::endl;
+
                 m_readBuffer.push(recievedByte);
-                std :: cout << CLR_RED << "[I2CMux] : received a byte" << std::endl;
+                m_state = State::ReceivingFinishBit;
+            }
+            break;
+
+        case State::ReceivingFinishBit:
+            if(gpio.tx.hasBitToRead()){
+                Bit readBit = gpio.tx.readBit();
+                if(readBit == Bit::One){
+                    m_state = State ::Idle;
+                }
             }
             break;
         case State::SendingStartSignal:
-            gpio.tx.write(Bit::Zero);
+            gpio.rx.write(Bit::Zero);
             m_state = State ::SendingDataBits;
-            std :: cout << CLR_RED
-                       << "[I2CMux] : sent start signal" << std::endl;
+            std :: cout << CLR_BLUE << "[I2CMux:USART] : sent start signal" << std::endl;
             break;
         case State::SendingDataBits:
-            std :: cout << CLR_RED << "[I2CMux] : sending data" << std::endl;
-            gpio.tx.write(m_buffer.front());
+            gpio.rx.write(m_buffer.front());
             m_buffer.pop();
             m_state = State::SendingFinishSignal;
+            std :: cout << CLR_BLUE << "[I2CMux:USART] : sent a byte" << std::endl;
             break;
         case State::SendingFinishSignal:
-            gpio.tx.write(Bit::One);
+            gpio.rx.write(Bit::One);
             if(!m_buffer.empty()){
                 m_state = State::SendingStartSignal;
             }
             else{
                 m_state = State::Idle;
-                std ::cout << CLR_RED
-                           << "[I2CMux] : sent finish signal" << std::endl;
             }
+            std :: cout << CLR_BLUE << "[I2CMux:USART] : sent finish signal" << std::endl;
             break;
         default:
             break;
     }
 }
 
+void Boards::I2CMux::USART::write(Byte byte)
+{
+    this->m_buffer.push(byte);
+    this->m_state = State ::SendingStartSignal;
+}
 
-Byte Boards :: I2CMux :: USART :: read()
+
+
+
+Byte Boards::I2CMux::USART::read()
 {
     if(m_readBuffer.empty()){
         return Byte(0);
@@ -169,10 +191,13 @@ Byte Boards :: I2CMux :: USART :: read()
     return readByte;
 }
 
-
-void Boards :: I2CMux :: USART :: write(Byte byte)
+Boards::I2CMux::USART::State Boards::I2CMux::USART::getState()
 {
-    this->m_buffer.push(byte);
-    this->m_state = State ::SendingStartSignal;
+    return m_state;
+}
+
+void Boards::I2CMux::USART::setState(Boards::I2CMux::USART::State new_state)
+{
+    m_state = new_state;
 }
 
