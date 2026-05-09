@@ -1,20 +1,18 @@
-#ifndef SENSOR2_H
-#define SENSOR2_H
+#ifndef I2CMUXSENSOR1_H
+#define I2CMUXSENSOR1_H
 
-
-#include <CPS4042/Hardwares/Sensors/VL530X2.h>
+#include <CPS4042/Hardwares/Sensors/VL530X.h>
 #include <CPS4042/Sketchs/AbstractSketch.h>
 #include <CPS4042/Utils/LogColors.h>
 #include <random>
 #include <algorithm>
 #include <iostream>
 
-
-class Sensor2 : public AbstractSketch<Sensors::Vl530x2>
+class I2CMuxSensor1 : public AbstractSketch<Sensors::Vl530x>
 {
 public:
-    explicit Sensor2(Sensors::Vl530x2* node)
-        : AbstractSketch<Sensors::Vl530x2>{node}
+    explicit I2CMuxSensor1(Sensors::Vl530x* node)
+        : AbstractSketch<Sensors::Vl530x>{node}
     {}
 
 private:
@@ -22,20 +20,20 @@ private:
 
 public:
 
-    std::int32_t setup(Sensors::Vl530x2::Gpio& gpio) override
+    std::int32_t setup(Sensors::Vl530x::Gpio& gpio) override
     {
-        std::cout << CLR_MAGENTA << "[VL530X2] setup completed\n";
+        std::cout << CLR_MAGENTA << "[VL530X] setup completed\n";
         node()->i2c.init(Byte(0x29));
         return 0;
     }
 
-    std::int32_t loop(Sensors::Vl530x2::Gpio& gpio) override
+    std::int32_t loop(Sensors::Vl530x::Gpio& gpio) override
     {
         static std::mt19937 rng{std::random_device{}()};
         static std::uniform_int_distribution<std::uint16_t> dist(0,4000);
 
         std::cout << CLR_MAGENTA
-                  << "[VL530X2] I2C State: "
+                  << "[VL530X] I2C State: "
                   << node()->i2c.getState()
                   << std::endl;
 
@@ -53,7 +51,7 @@ public:
                 static_cast<Byte>(std::max(uhigh, ulow) - std::min(uhigh, ulow));
 
             std::cout << CLR_MAGENTA
-                      << "[VL530X2] Generated value: "
+                      << "[VL530X] Generated value: "
                       << std::hex
                       << (value & 0xFFFF)
                       << std::endl;
@@ -71,5 +69,4 @@ public:
     }
 };
 
-
-#endif  // SENSOR2_H
+#endif  // I2CMUXSENSOR1_H
