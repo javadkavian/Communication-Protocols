@@ -409,7 +409,7 @@ Unlike I2C, USART does not require this feature because USART communication is a
 * USART initial design : Javad and Mobina
 * USART debug finalization : Mehdi Jamalkhah and Mobina
 * I2C mux(E2E) : Mehdi Jamalkhah
-* Report : Javad
+* Report : Javad and Mahdi Nouri
 * Questions : Mobina and Mahdi Nouri
 
 
